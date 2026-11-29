@@ -334,7 +334,7 @@
 
 #rpg-angel .ang-meta {
     display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    font-family: 'PT Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--an-sepia);
+    font-family: 'PT Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--an-ink2);   /* (contrast) 10px mono strokes are thin: the darker ink keeps them legible */
     padding: 7px 0 8px; margin-bottom: 10px; border-top: 1px dashed rgba(122,92,48,.45); border-bottom: 1px dashed rgba(122,92,48,.45);
 }
 #rpg-angel .ang-prog, #rpg-angel .ang-lives { display: inline-flex; align-items: center; gap: 8px; }
@@ -737,3 +737,6 @@
 .rpg-sk-craft-p i { width:5px; height:5px; transform:rotate(45deg); border:1px solid #c9a44a; }
 .rpg-sk-craft-p i.on { background:#e6cf86; border-color:#e6cf86; }
 .rpg-sk-craft-b { font: 400 10px 'PT Mono', monospace; color:#e6cf86; white-space:nowrap; letter-spacing:.3px; }
+/* (1.11.3) a closed window's figure rests: its endless sway, heartbeat and trace stop while it is not shown
+   (they took ~5% of a core with the window closed) and go on the moment it opens */
+.rpg-vit-modal:not(.visible) *, .rpg-vit-modal:not(.visible) *::before, .rpg-vit-modal:not(.visible) *::after { animation-play-state: paused !important; }

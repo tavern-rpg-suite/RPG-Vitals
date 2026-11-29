@@ -3263,7 +3263,14 @@ async function growBranch() {
             }
             const got = normalizeTree(raw, 1);
             const b = got && got.branches[0];
-            if (b && b.tiers.length >= 3) branch = b;
+            // (1.11.3) the same branch again (by name) is asked once more; the second time it stays, numbered
+            const same = x => String(x || '').trim().toLowerCase();
+            const dup = b && tree.branches.some(x => same(x.name) === same(b.name));
+            if (b && b.tiers.length >= 3 && dup && i === 0) { console.warn('[RPG Vitals] the new branch repeats one the tree has:', b.name); continue; }
+            if (b && b.tiers.length >= 3) {
+                if (dup) { let k = 2; while (tree.branches.some(x => same(x.name) === same(`${b.name} ${['', '', 'II', 'III', 'IV', 'V', 'VI', 'VII'][k] || k}`))) k++; b.name = `${b.name} ${['', '', 'II', 'III', 'IV', 'V', 'VI', 'VII'][k] || k}`; }
+                branch = b;
+            }
             else { why = (o.raw ? t('sk_fail_shape') : t('sk_fail_empty')) + skStopWhy(o); console.warn('[RPG Vitals] the new branch could not be read:', { finish: o.finish, usage: o.usage, answer: String(o.raw || '').slice(0, 6000) }); }
         }
         if (!branch) { toastr.error(`${t('sk_grow_fail')}${why ? ' — ' + why : ''}`); return; }
